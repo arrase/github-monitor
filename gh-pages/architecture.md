@@ -8,7 +8,8 @@ GitHub Monitor is a single-process PyQt6 application. A Qt timer starts a short-
 
 | Module | Responsibility |
 | :--- | :--- |
-| `__main__.py` | Entry point: loads the configuration, creates `QApplication`, shows the tray icon and triggers the first poll. |
+| `__main__.py` | Entry point: parses CLI arguments, loads the configuration, and either runs the headless `status` subcommand or starts `QApplication` and the tray icon. |
+| `cli.py` | Argument parser (`status`, `--json`) and text/JSON output formatters (PyQt6-free). |
 | `config.py` | Reads and validates `~/.config/github-monitor/config.toml` into an immutable `Config`. |
 | `github.py` | GraphQL queries, pagination, the attention rule and per-repository error isolation. |
 | `tray.py` | `TrayIcon` (`QSystemTrayIcon`): icon rendering, tooltip, menu, polling timer and notifications. |
