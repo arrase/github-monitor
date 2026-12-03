@@ -106,7 +106,7 @@ def menu_label(item: Item) -> str:
 
 
 class TrayIcon(QSystemTrayIcon):
-    results_ready = pyqtSignal(list)
+    results_ready = pyqtSignal(list, arguments=["statuses"])
 
     def __init__(self, config: Config) -> None:
         super().__init__()

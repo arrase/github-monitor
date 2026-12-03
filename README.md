@@ -98,6 +98,27 @@ The icon is the GitHub logo in your theme's text colour (white on dark panels, b
 - **Left click**: refresh immediately.
 - **Notifications**: desktop notification when new pending items appear since the previous check.
 
+## CLI status
+
+Running `github-monitor` with no arguments starts the system tray icon as before. To query pending pull requests and unanswered issues once from the terminal (without starting the tray icon or requiring a display server):
+
+```sh
+github-monitor status        # localized human-readable summary
+github-monitor status --json # JSON array for scripts and AI agents
+```
+
+## Agent skill
+
+The repository bundles a portable Agent Skill at [`skills/github-monitor/SKILL.md`](skills/github-monitor/SKILL.md) that lets AI coding agents query `github-monitor status --json` and review or update monitored repositories remotely via `gh`.
+
+Install it globally with the Skills CLI:
+
+```sh
+npx skills add arrase/github-monitor@github-monitor -g
+```
+
+Or copy `skills/github-monitor/SKILL.md` directly into your agent's global skills directory (for example, `~/.gemini/config/skills/github-monitor/SKILL.md`).
+
 ## Translations
 
 The interface is written in English and translated with gettext. The language follows the system locale (`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`) and falls back to English. Available translations: Arabic (`ar`), Basque (`eu`), Catalan (`ca`), Chinese Simplified (`zh_CN`), Czech (`cs`), Danish (`da`), Dutch (`nl`), Finnish (`fi`), French (`fr`), Galician (`gl`), German (`de`), Greek (`el`), Hindi (`hi`), Hungarian (`hu`), Indonesian (`id`), Italian (`it`), Japanese (`ja`), Korean (`ko`), Norwegian (`no`), Polish (`pl`), Portuguese (`pt`), Romanian (`ro`), Russian (`ru`), Spanish (`es`), Swedish (`sv`), Turkish (`tr`), Ukrainian (`uk`).
