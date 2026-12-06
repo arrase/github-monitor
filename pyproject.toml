@@ -20,7 +20,7 @@ dependencies = [
 test = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
-    "Babel>=2.18.0",
+    "Babel>=2.19.0",
 ]
 dev = [
     "github-monitor[test]",
